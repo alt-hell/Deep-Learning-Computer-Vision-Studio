@@ -1,0 +1,11 @@
+tensorflow
+keras
+opencv-python<5
+scikit-image
+transformers<5
+torch
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
