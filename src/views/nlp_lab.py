@@ -26,31 +26,31 @@ def render_nlp_lab(qa_v1, qa_v2, unmasker, text_gen, metrics: dict):
     s5 = metrics["step5_qa"]
 
     render_section_header(
-        "MODULE 05 · TRANSFORMER NLP SUITE",
+        "SECTION 05 · TRANSFORMER NLP SUITE",
         "Extractive QA (SQuAD v2.0), Fill-Mask & Causal Text Generation",
         "Compare SQuAD v1.1 DistilBERT (9/10) against multilingual mDeBERTa-v3 SQuAD v2.0 (10/10) with native unanswerable abstention and Hinglish understanding.",
     )
 
     render_architecture_ribbon([
-        ("Bidirectional Encoder", "DistilBERT Fill-Mask", PALETTE["bronze"]),
-        ("SQuAD v1.1 Baseline", "Always Extracts Span (9/10)", PALETTE["taupe"]),
-        ("mDeBERTa-v3 SQuAD v2", "Abstention + Hinglish (10/10)", PALETTE["red"]),
-        ("Causal Decoder", "DistilGPT2 Temperature Sweep", PALETTE["ember"]),
+        ("Bidirectional Encoder", "DistilBERT Fill-Mask", PALETTE["sky"]),
+        ("SQuAD v1.1 Baseline", "Always Extracts Span (9/10)", PALETTE["cerulean"]),
+        ("mDeBERTa-v3 SQuAD v2", "Abstention + Hinglish (10/10)", PALETTE["cobalt"]),
+        ("Causal Decoder", "DistilGPT2 Temperature Sweep", PALETTE["navy"]),
     ])
 
-    k1, k2, k3, k4 = st.columns(4)
+    k1, k2, k3, k4 = st.columns(4, gap="medium")
     with k1:
-        render_kpi_card("mDeBERTa-v3 SQuAD v2", f"{s5['v2_correct']}/{s5['total']} ({s5['v2_acc']*100:.0f}%)", "100% Benchmark Suite", PALETTE["red"])
+        render_kpi_card("mDeBERTa-v3 SQuAD v2", f"{s5['v2_correct']}/{s5['total']} ({s5['v2_acc']*100:.0f}%)", "100% Benchmark Suite", PALETTE["cobalt"])
     with k2:
-        render_kpi_card("DistilBERT SQuAD v1", f"{s5['v1_correct']}/{s5['total']} ({s5['v1_acc']*100:.0f}%)", "Forced span on Q4", PALETTE["taupe"], "rgba(168,149,141,0.16)", "#D6C8C2")
+        render_kpi_card("DistilBERT SQuAD v1", f"{s5['v1_correct']}/{s5['total']} ({s5['v1_acc']*100:.0f}%)", "Forced span on Q4", PALETTE["sky"])
     with k3:
         q2_row = next(r for r in s5["rows"] if r["id"] == "Q2")
-        render_kpi_card("Hinglish Q2 Score", f"{q2_row['v2_score']*100:.1f}%", f"vs {q2_row['v1_score']*100:.2f}% DistilBERT", PALETTE["bronze"], "rgba(194,136,109,0.16)", "#E6C3B3")
+        render_kpi_card("Hinglish Q2 Score", f"{q2_row['v2_score']*100:.1f}%", f"vs {q2_row['v1_score']*100:.2f}% DistilBERT", PALETTE["cerulean"])
     with k4:
         q4_row = next(r for r in s5["rows"] if r["id"] == "Q4")
-        render_kpi_card("Unanswerable Q4", "ABSTAINED", f"Confidence {q4_row['v2_score']*100:.1f}%", PALETTE["ember"], "rgba(217,119,87,0.16)", "#F3B39B")
+        render_kpi_card("Unanswerable Q4", "ABSTAINED", f"Confidence {q4_row['v2_score']*100:.1f}%", PALETTE["navy"])
 
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
     tab_qa, tab_mask, tab_gen = st.tabs([
         "Extractive QA & Abstention Duel",
@@ -73,7 +73,7 @@ def render_nlp_lab(qa_v1, qa_v2, unmasker, text_gen, metrics: dict):
             "Mumbai": "Which state has Mumbai as its capital city?",
         }
         default_q = preset_qs.get(topic_choice, "When was ISRO founded?")
-        c_q1, c_q2, c_q3 = st.columns([2.2, 0.9, 0.9])
+        c_q1, c_q2, c_q3 = st.columns([2.2, 0.9, 0.9], gap="small")
         if "custom_q" not in st.session_state:
             st.session_state.custom_q = default_q
         if c_q2.button("Hinglish Probe", width="stretch"):
@@ -89,31 +89,32 @@ def render_nlp_lab(qa_v1, qa_v2, unmasker, text_gen, metrics: dict):
             ans2 = r_v2["answer"].strip()
             is_abstained = ans2 == ""
 
-            col_v1, col_v2 = st.columns(2, gap="medium")
+            st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+            col_v1, col_v2 = st.columns(2, gap="large")
             with col_v1:
                 st.markdown(
                     f"""
-                    <div class="glass-panel" style="border-top:2px solid #A8958D;">
-                      <div style="font-size:0.73rem; color:#A8958D; text-transform:uppercase;">Baseline · DistilBERT SQuAD v1.1</div>
-                      <div style="font-family:'Space Grotesk',sans-serif; font-size:1.25rem; font-weight:700; color:#D6C8C2; margin:4px 0;">
+                    <div class="classic-card" style="border-top: 3px solid #89ADD9;">
+                      <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#5A718B; text-transform:uppercase;">Baseline · DistilBERT SQuAD v1.1</div>
+                      <div style="font-family:'Libre Baskerville',Georgia,serif; font-size:1.30rem; font-weight:700; color:#1E3A5F; margin:6px 0;">
                         {html.escape(r_v1['answer'])}
                       </div>
-                      <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#A8958D;">Confidence: {r_v1['score']:.4f} (Cannot Abstain)</div>
+                      <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#5A718B;">Confidence: {r_v1['score']:.4f} (Cannot Abstain)</div>
                     </div>
                     """,
                     unsafe_allow_html=True,
                 )
             with col_v2:
                 v2_disp = "ABSTAINED — Unanswerable from Context" if is_abstained else ans2
-                v2_col = "#D97757" if is_abstained else "#EF4444"
+                v2_col = "#2B5B9E" if is_abstained else "#13263E"
                 st.markdown(
                     f"""
-                    <div class="glass-panel" style="border-top:2px solid {v2_col};">
-                      <div style="font-size:0.73rem; color:#A8958D; text-transform:uppercase;">Enhanced · mDeBERTa-v3 SQuAD v2.0</div>
-                      <div style="font-family:'Space Grotesk',sans-serif; font-size:1.25rem; font-weight:700; color:{v2_col}; margin:4px 0;">
+                    <div class="classic-card" style="border-top: 3px solid {v2_col};">
+                      <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#5A718B; text-transform:uppercase;">Enhanced · mDeBERTa-v3 SQuAD v2.0</div>
+                      <div style="font-family:'Libre Baskerville',Georgia,serif; font-size:1.30rem; font-weight:700; color:{v2_col}; margin:6px 0;">
                         {html.escape(v2_disp)}
                       </div>
-                      <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#D6C8C2;">Confidence: {r_v2['score']:.4f}</div>
+                      <div style="font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#5A718B;">Confidence: {r_v2['score']:.4f}</div>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -121,9 +122,9 @@ def render_nlp_lab(qa_v1, qa_v2, unmasker, text_gen, metrics: dict):
 
             st.markdown(
                 f"""
-                <div class="glass-panel">
-                  <div style="font-size:0.73rem; color:#EF4444; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Highlighted Evidence Span (Enhanced Model)</div>
-                  <div style="font-size:0.95rem; line-height:1.65; color:#F5EFEA;">{_highlight_span(context_txt, ans2)}</div>
+                <div class="classic-card" style="background:#FDFBF7;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#2B5B9E; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Highlighted Evidence Span (Enhanced Model)</div>
+                  <div style="font-size:0.97rem; line-height:1.72; color:#13263E;">{_highlight_span(context_txt, ans2)}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -134,10 +135,10 @@ def render_nlp_lab(qa_v1, qa_v2, unmasker, text_gen, metrics: dict):
             st.dataframe(df_bench, width="stretch", hide_index=True)
 
             fig_qa = go.Figure()
-            fig_qa.add_trace(go.Bar(name="DistilBERT v1.1", x=[r["id"] for r in s5["rows"]], y=[r["v1_score"] for r in s5["rows"]], marker_color="rgba(168,149,141,0.45)"))
-            fig_qa.add_trace(go.Bar(name="mDeBERTa-v3 SQuAD v2", x=[r["id"] for r in s5["rows"]], y=[r["v2_score"] for r in s5["rows"]], marker_color=PALETTE["red"]))
+            fig_qa.add_trace(go.Bar(name="DistilBERT v1.1", x=[r["id"] for r in s5["rows"]], y=[r["v1_score"] for r in s5["rows"]], marker_color=PALETTE["mist"]))
+            fig_qa.add_trace(go.Bar(name="mDeBERTa-v3 SQuAD v2", x=[r["id"] for r in s5["rows"]], y=[r["v2_score"] for r in s5["rows"]], marker_color=PALETTE["cobalt"]))
             fig_qa.update_layout(barmode="group", yaxis_title="Confidence Score", yaxis_range=[0, 1.08])
-            apply_atelier_theme(fig_qa, "Confidence Comparison Across Q1–Q10", height=300)
+            apply_atelier_theme(fig_qa, "Confidence Comparison Across Q1–Q10", height=310)
             st.plotly_chart(fig_qa, width="stretch")
 
     with tab_mask:
@@ -157,19 +158,19 @@ def render_nlp_lab(qa_v1, qa_v2, unmasker, text_gen, metrics: dict):
                     x=scores[::-1],
                     y=tokens[::-1],
                     orientation="h",
-                    marker=dict(color=scores[::-1], colorscale=[[0, "#5C2A1E"], [1, "#EF4444"]]),
+                    marker=dict(color=scores[::-1], colorscale=[[0, "#D6E3F2"], [1, "#1E3A5F"]]),
                     text=[f"{s:.2f}%" for s in scores[::-1]],
                     textposition="auto",
                 )
             )
             fig_m.update_layout(xaxis_title="Token Probability (%)", xaxis_range=[0, max(scores) * 1.2 + 5])
-            apply_atelier_theme(fig_m, f"Top-5 Bidirectional Predictions · {mask_sent}", height=300)
+            apply_atelier_theme(fig_m, f"Top-5 Bidirectional Predictions · {mask_sent}", height=315)
             st.plotly_chart(fig_m, width="stretch")
         else:
             st.warning("Include `[MASK]` in the sentence to run DistilBERT fill-mask inference.")
 
     with tab_gen:
-        g_col1, g_col2 = st.columns([1.0, 1.2], gap="large")
+        g_col1, g_col2 = st.columns([1.0, 1.25], gap="large")
         with g_col1:
             prompt_sel = st.selectbox("Prompt Preset", GEN_PROMPTS + ["Custom Prompt..."])
             if prompt_sel == "Custom Prompt...":
@@ -190,17 +191,17 @@ def render_nlp_lab(qa_v1, qa_v2, unmasker, text_gen, metrics: dict):
             t_used, out_main, out_low, out_high = st.session_state.gen_cache
             st.markdown(
                 f"""
-                <div class="glass-panel" style="border-left:3px solid #EF4444;">
-                  <div style="font-size:0.73rem; color:#EF4444; text-transform:uppercase;">Selected Temperature (T = {t_used:.1f})</div>
-                  <p style="margin:6px 0 0 0; font-size:0.94rem; color:#F5EFEA; line-height:1.6;">{html.escape(out_main)}</p>
+                <div class="classic-card" style="border-left: 4px solid #2B5B9E;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#2B5B9E; text-transform:uppercase;">Selected Temperature (T = {t_used:.1f})</div>
+                  <p style="margin:8px 0 0 0; font-size:0.95rem; color:#13263E; line-height:1.65;">{html.escape(out_main)}</p>
                 </div>
-                <div class="glass-panel" style="border-left:3px solid #C2886D;">
-                  <div style="font-size:0.73rem; color:#C2886D; text-transform:uppercase;">Conservative Reference (T = 0.4)</div>
-                  <p style="margin:6px 0 0 0; font-size:0.89rem; color:#D6C8C2; line-height:1.55;">{html.escape(out_low)}</p>
+                <div class="classic-card" style="border-left: 4px solid #1E3A5F;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#1E3A5F; text-transform:uppercase;">Conservative Reference (T = 0.4)</div>
+                  <p style="margin:8px 0 0 0; font-size:0.91rem; color:#4B6480; line-height:1.6;">{html.escape(out_low)}</p>
                 </div>
-                <div class="glass-panel" style="border-left:3px solid #991B1B;">
-                  <div style="font-size:0.73rem; color:#F87171; text-transform:uppercase;">High-Entropy / Noisy Reference (T = 1.5)</div>
-                  <p style="margin:6px 0 0 0; font-size:0.89rem; color:#D6C8C2; line-height:1.55;">{html.escape(out_high)}</p>
+                <div class="classic-card" style="border-left: 4px solid #89ADD9;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#5A718B; text-transform:uppercase;">High-Entropy / Noisy Reference (T = 1.5)</div>
+                  <p style="margin:8px 0 0 0; font-size:0.91rem; color:#4B6480; line-height:1.6;">{html.escape(out_high)}</p>
                 </div>
                 """,
                 unsafe_allow_html=True,

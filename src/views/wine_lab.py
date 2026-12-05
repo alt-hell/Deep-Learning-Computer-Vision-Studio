@@ -3,7 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.ui_styles import render_kpi_card, render_section_header, render_architecture_ribbon
-from src.plotly_theme import apply_atelier_theme, PALETTE, HEATMAP_CRIMSON
+from src.plotly_theme import apply_atelier_theme, PALETTE, HEATMAP_CLASSIC
 
 
 def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
@@ -13,29 +13,29 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
     df = wine_bundle["df"]
 
     render_section_header(
-        "MODULE 01 · TABULAR CLASSIFICATION",
+        "SECTION 01 · TABULAR CLASSIFICATION",
         "Wine Sommelier ANN — Regularized Neural Classifier",
         "Adjust 13 chemical measurements or load real test samples to compare the Baseline ANN (94.44%) against the Enhanced BatchNorm+L2 ANN (100.00%).",
     )
 
     render_architecture_ribbon([
-        ("Input Layer", "13 Chemical Features", PALETTE["bronze"]),
-        ("Dense(64) + L2", "BatchNorm · ReLU · Drop(0.25)", PALETTE["ember"]),
-        ("Dense(32) + L2", "BatchNorm · ReLU · Drop(0.15)", PALETTE["crimson"]),
-        ("Dense(3) Softmax", "3 Cultivars (Sum = 1)", PALETTE["red"]),
+        ("Input Layer", "13 Chemical Features", PALETTE["sky"]),
+        ("Dense(64) + L2", "BatchNorm · ReLU · Drop(0.25)", PALETTE["cerulean"]),
+        ("Dense(32) + L2", "BatchNorm · ReLU · Drop(0.15)", PALETTE["cobalt"]),
+        ("Dense(3) Softmax", "3 Cultivars (Sum = 1)", PALETTE["navy"]),
     ])
 
-    k1, k2, k3, k4 = st.columns(4)
+    k1, k2, k3, k4 = st.columns(4, gap="medium")
     with k1:
-        render_kpi_card("Enhanced Test Acc", f"{s1['enhanced_acc']*100:.2f}%", f"{s1['enhanced_correct']}/{s1['total_test']} test samples", PALETTE["red"])
+        render_kpi_card("Enhanced Test Acc", f"{s1['enhanced_acc']*100:.2f}%", f"{s1['enhanced_correct']}/{s1['total_test']} test samples", PALETTE["cobalt"])
     with k2:
-        render_kpi_card("Baseline Test Acc", f"{s1['baseline_acc']*100:.2f}%", f"{s1['baseline_correct']}/{s1['total_test']} test samples", PALETTE["taupe"], "rgba(168,149,141,0.16)", "#D6C8C2")
+        render_kpi_card("Baseline Test Acc", f"{s1['baseline_acc']*100:.2f}%", f"{s1['baseline_correct']}/{s1['total_test']} test samples", PALETTE["sky"], "#EDF3FA", "#1E3A5F")
     with k3:
-        render_kpi_card("5-Fold CV Stability", f"{s1['cv_enhanced_mean']*100:.2f}%", f"±{s1['cv_enhanced_std']*100:.2f}% std (vs ±{s1['cv_baseline_std']*100:.2f}%)", PALETTE["bronze"], "rgba(194,136,109,0.16)", "#E6C3B3")
+        render_kpi_card("5-Fold CV Stability", f"{s1['cv_enhanced_mean']*100:.2f}%", f"±{s1['cv_enhanced_std']*100:.2f}% std (vs ±{s1['cv_baseline_std']*100:.2f}%)", PALETTE["cerulean"], "#E8EFF7", "#1E3A5F")
     with k4:
-        render_kpi_card("Trainable Params", f"{s1['enhanced_params']:,}", f"vs {s1['baseline_params']:,} baseline", PALETTE["ember"], "rgba(217,119,87,0.16)", "#F3B39B")
+        render_kpi_card("Trainable Params", f"{s1['enhanced_params']:,}", f"vs {s1['baseline_params']:,} baseline", PALETTE["navy"], "#E8EFF7", "#13263E")
 
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
     X_test_s = wine_bundle["X_test_s"]
     y_test = wine_bundle["y_test"]
@@ -46,7 +46,7 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
         st.session_state.wine_vals = wine_bundle["X_test"][0].tolist()
         st.session_state.wine_true_label = target_names[int(y_test[0])]
 
-    pcol1, pcol2, pcol3, pcol4, pcol5 = st.columns(5)
+    pcol1, pcol2, pcol3, pcol4, pcol5 = st.columns(5, gap="small")
     for btn_col, cls_idx in zip([pcol1, pcol2, pcol3], [0, 1, 2]):
         if btn_col.button(f"Cultivar {cls_idx}", width="stretch"):
             pos = int(np.where(y_test == cls_idx)[0][0])
@@ -61,12 +61,13 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
         st.session_state.wine_vals = wine_bundle["X_test"][pos].tolist()
         st.session_state.wine_true_label = target_names[int(y_test[pos])]
 
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
     left_col, right_col = st.columns([1.05, 1.15], gap="large")
 
     with left_col:
         st.markdown("#### Chemical Feature Controls")
         updated_vals = []
-        c_a, c_b = st.columns(2)
+        c_a, c_b = st.columns(2, gap="medium")
         for i, fname in enumerate(feature_names):
             col_min = float(df[fname].min())
             col_max = float(df[fname].max())
@@ -95,17 +96,17 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
         st.markdown("#### Live Cultivar Prediction & PCA Manifold")
         st.markdown(
             f"""
-            <div class="glass-panel" style="border-color: rgba(239,68,68,0.45);">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div class="classic-card" style="border-left: 4px solid #2B5B9E;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                 <div>
-                  <div style="font-size:0.73rem; color:#A8958D; text-transform:uppercase; letter-spacing:0.08em;">Enhanced ANN Prediction</div>
-                  <div style="font-family:'Space Grotesk',sans-serif; font-size:1.52rem; font-weight:700; color:#EF4444;">
-                    {target_names[enh_cls].replace('_', ' ').upper()} ({enh_probs[enh_cls]*100:.2f}%)
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#5A718B; text-transform:uppercase; letter-spacing:0.08em;">Enhanced ANN Prediction</div>
+                  <div style="font-family:'Libre Baskerville',Georgia,serif; font-size:1.58rem; font-weight:700; color:#1E3A5F;">
+                    {target_names[enh_cls].replace('_', ' ').title()} ({enh_probs[enh_cls]*100:.2f}%)
                   </div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-size:0.76rem; color:#A8958D;">Baseline ANN: <b style="color:#F5EFEA;">{target_names[base_cls]}</b> ({base_probs[base_cls]*100:.1f}%)</div>
-                  <div style="font-size:0.76rem; color:#C2886D;">Preset Ground Truth: <b>{st.session_state.wine_true_label}</b></div>
+                  <div style="font-size:0.80rem; color:#5A718B;">Baseline ANN: <b style="color:#13263E;">{target_names[base_cls]}</b> ({base_probs[base_cls]*100:.1f}%)</div>
+                  <div style="font-size:0.80rem; color:#5A718B;">Preset Truth: <b style="color:#13263E;">{st.session_state.wine_true_label}</b></div>
                 </div>
               </div>
             </div>
@@ -121,7 +122,7 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
                 y=labels_nice,
                 x=enh_probs * 100,
                 orientation="h",
-                marker_color="#EF4444",
+                marker_color=PALETTE["cobalt"],
                 text=[f"{p*100:.1f}%" for p in enh_probs],
                 textposition="auto",
             )
@@ -132,19 +133,19 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
                 y=labels_nice,
                 x=base_probs * 100,
                 orientation="h",
-                marker_color="rgba(194, 136, 109, 0.45)",
+                marker_color=PALETTE["mist"],
                 text=[f"{p*100:.1f}%" for p in base_probs],
                 textposition="auto",
             )
         )
-        fig_p.update_layout(barmode="group", xaxis_range=[0, 108], xaxis_title="Softmax Probability (%)")
-        apply_atelier_theme(fig_p, "Cultivar Softmax Distribution", height=250)
+        fig_p.update_layout(barmode="group", xaxis_range=[0, 110], xaxis_title="Softmax Probability (%)")
+        apply_atelier_theme(fig_p, "Cultivar Softmax Distribution", height=255)
         st.plotly_chart(fig_p, width="stretch")
 
         pca_coords = wine_bundle["pca_coords"]
         user_pca = wine_bundle["pca"].transform(vec_scaled)[0]
         y_all = df["target"].values
-        colors_cls = [PALETTE["red"], PALETTE["bronze"], PALETTE["ivory"]]
+        colors_cls = [PALETTE["navy"], PALETTE["cobalt"], PALETTE["sky"]]
 
         fig_pca = go.Figure()
         for c_i in range(3):
@@ -155,7 +156,7 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
                     y=pca_coords[mask, 1],
                     mode="markers",
                     name=target_names[c_i],
-                    marker=dict(size=8, color=colors_cls[c_i], opacity=0.82, line=dict(width=0.8, color="#090707")),
+                    marker=dict(size=8, color=colors_cls[c_i], opacity=0.84, line=dict(width=0.9, color="#FFFFFF")),
                 )
             )
         fig_pca.add_trace(
@@ -166,26 +167,27 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
                 name="Active Sample",
                 text=["ACTIVE"],
                 textposition="top center",
-                textfont=dict(color="#F87171", size=11, family="JetBrains Mono"),
-                marker=dict(size=15, symbol="diamond", color="#EF4444", line=dict(width=1.6, color="#F5EFEA")),
+                textfont=dict(color="#1E3A5F", size=11, family="JetBrains Mono"),
+                marker=dict(size=15, symbol="diamond", color="#2B5B9E", line=dict(width=1.8, color="#FFFFFF")),
             )
         )
         fig_pca.update_layout(xaxis_title="PCA Component 1", yaxis_title="PCA Component 2")
-        apply_atelier_theme(fig_pca, "2D Chemical Manifold (178 Wines + Active Sample)", height=310)
+        apply_atelier_theme(fig_pca, "2D Chemical Manifold (178 Wines + Active Sample)", height=315)
         st.plotly_chart(fig_pca, width="stretch")
 
+    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
     tab_curve, tab_cm = st.tabs(["Training Curves (Baseline vs Enhanced)", "Confusion Matrices"])
     with tab_curve:
         fig_h = go.Figure()
-        fig_h.add_trace(go.Scatter(y=s1["enhanced_history"]["val_accuracy"], name="Enhanced Val Acc", line=dict(color="#EF4444", width=2.5)))
-        fig_h.add_trace(go.Scatter(y=s1["enhanced_history"]["accuracy"], name="Enhanced Train Acc", line=dict(color="#C2886D", width=1.8, dash="dot")))
-        fig_h.add_trace(go.Scatter(y=s1["baseline_history"]["val_accuracy"], name="Baseline Val Acc", line=dict(color="#A8958D", width=2, dash="dash")))
+        fig_h.add_trace(go.Scatter(y=s1["enhanced_history"]["val_accuracy"], name="Enhanced Val Acc", line=dict(color=PALETTE["cobalt"], width=2.5)))
+        fig_h.add_trace(go.Scatter(y=s1["enhanced_history"]["accuracy"], name="Enhanced Train Acc", line=dict(color=PALETTE["navy"], width=1.8, dash="dot")))
+        fig_h.add_trace(go.Scatter(y=s1["baseline_history"]["val_accuracy"], name="Baseline Val Acc", line=dict(color=PALETTE["sky"], width=2, dash="dash")))
         fig_h.update_layout(xaxis_title="Epoch", yaxis_title="Accuracy", yaxis_range=[0.3, 1.05])
-        apply_atelier_theme(fig_h, "Learning Curve Convergence", height=320)
+        apply_atelier_theme(fig_h, "Learning Curve Convergence", height=325)
         st.plotly_chart(fig_h, width="stretch")
 
     with tab_cm:
-        cm_c1, cm_c2 = st.columns(2)
+        cm_c1, cm_c2 = st.columns(2, gap="large")
         for col, title, cm_data in [
             (cm_c1, f"Baseline ANN ({s1['baseline_acc']*100:.2f}%)", np.array(s1["baseline_cm"])),
             (cm_c2, f"Enhanced ANN ({s1['enhanced_acc']*100:.2f}%)", np.array(s1["enhanced_cm"])),
@@ -197,11 +199,11 @@ def render_wine_lab(wine_bundle: dict, enh_model, base_model, metrics: dict):
                     y=target_names,
                     text=cm_data,
                     texttemplate="%{text}",
-                    colorscale=HEATMAP_CRIMSON,
+                    colorscale=HEATMAP_CLASSIC,
                     showscale=False,
                 )
             )
             fig_cm.update_layout(xaxis_title="Predicted", yaxis_title="True")
             fig_cm.update_yaxes(autorange="reversed")
-            apply_atelier_theme(fig_cm, title, height=290)
+            apply_atelier_theme(fig_cm, title, height=300)
             col.plotly_chart(fig_cm, width="stretch")

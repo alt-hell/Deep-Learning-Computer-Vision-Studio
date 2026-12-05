@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/framer-motion@10.16.16/dist/framer-motion.js"></script>
@@ -13,134 +13,91 @@
   html, body {
     background: transparent;
     overflow: hidden;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    color: #F5EFEA;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #13263E;
   }
-  .stage {
+  .masthead {
     position: relative;
     width: 100%;
-    min-height: 176px;
-    border-radius: 18px;
-    overflow: hidden;
-    background: linear-gradient(135deg, #130D0C 0%, #1C1210 52%, #0D0909 100%);
-    border: 1px solid rgba(220, 38, 38, 0.28);
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245, 239, 234, 0.06);
-    padding: 24px 28px;
+    min-height: 168px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F6 100%);
+    border: 1px solid rgba(30, 58, 95, 0.15);
+    border-top: 4px solid #1E3A5F;
+    padding: 24px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    transform-style: preserve-3d;
-    transition: border-color 0.25s ease;
-  }
-  .stage:hover {
-    border-color: rgba(239, 68, 68, 0.55);
-  }
-  .top-line {
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, transparent 0%, #991B1B 25%, #EF4444 50%, #C2886D 75%, transparent 100%);
-  }
-  canvas#mesh {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    opacity: 0.9;
-  }
-  .spotlight {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
+    gap: 28px;
   }
   .content {
-    position: relative;
-    z-index: 2;
-    max-width: 720px;
+    max-width: 680px;
   }
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  .eyebrow {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #F87171;
-    background: rgba(153, 27, 27, 0.20);
-    border: 1px solid rgba(220, 38, 38, 0.35);
-    padding: 4px 11px;
-    border-radius: 999px;
+    color: #2B5B9E;
     margin-bottom: 10px;
   }
-  .pulse {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: #EF4444;
-    box-shadow: 0 0 10px #EF4444;
-    animation: beat 2s ease-in-out infinite;
-  }
-  @keyframes beat {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(0.7); opacity: 0.45; }
-  }
   .title {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Libre Baskerville', Georgia, serif;
     font-size: 29px;
     font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    margin-bottom: 7px;
-    background: linear-gradient(95deg, #F5EFEA 30%, #F87171 78%, #D97757 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin-bottom: 9px;
+    color: #13263E;
+  }
+  .title em {
+    color: #2B5B9E;
+    font-style: italic;
+    font-weight: 400;
   }
   .subtitle {
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: #B5A39B;
+    font-size: 13.8px;
+    line-height: 1.6;
+    color: #5A718B;
   }
-  .badges {
-    position: relative;
-    z-index: 2;
+  .ledger {
     display: grid;
-    grid-template-columns: repeat(2, minmax(128px, 1fr));
-    gap: 9px;
+    grid-template-columns: repeat(2, minmax(134px, 1fr));
+    gap: 10px;
     flex-shrink: 0;
   }
-  .chip {
-    background: rgba(12, 8, 8, 0.78);
-    border: 1px solid rgba(181, 163, 155, 0.16);
-    border-left: 2px solid #DC2626;
-    border-radius: 10px;
-    padding: 9px 12px;
-    cursor: default;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  .ledger-cell {
+    background: #F4F7FB;
+    border: 1px solid rgba(30, 58, 95, 0.13);
+    border-left: 3px solid #2B5B9E;
+    border-radius: 6px;
+    padding: 10px 14px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
-  .chip:hover {
-    transform: translateY(-2px) scale(1.02);
-    border-color: rgba(239, 68, 68, 0.65);
-    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.18);
+  .ledger-cell:hover {
+    background: #E8EFF7;
+    border-color: rgba(30, 58, 95, 0.35);
+    transform: translateY(-2px);
   }
-  .chip-k {
+  .cell-k {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #A8958D;
+    color: #5A718B;
+    font-weight: 600;
   }
-  .chip-v {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
+  .cell-v {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 16.5px;
     font-weight: 700;
-    color: #F5EFEA;
-    margin-top: 2px;
+    color: #13263E;
+    margin-top: 3px;
   }
   @media (max-width: 820px) {
-    .stage { flex-direction: column; align-items: flex-start; }
-    .badges { width: 100%; grid-template-columns: repeat(4, 1fr); }
+    .masthead { flex-direction: column; align-items: flex-start; padding: 20px; }
+    .ledger { width: 100%; grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -161,119 +118,66 @@
 
     if (!hasReact) {
       rootEl.innerHTML = `
-        <div class="stage">
-          <div class="top-line"></div>
-          <canvas id="mesh"></canvas>
+        <div class="masthead">
           <div class="content">
-            <div class="kicker"><span class="pulse"></span>${currentProps.author} · Deep Learning Atelier</div>
-            <div class="title">Deep Learning &amp; Computer Vision Studio</div>
-            <p class="subtitle">Regularized ANNs, CLAHE &amp; Eye-Gated Vision, Augmented BatchNorm CNNs, Seasonal Conv-GRUs, and SQuAD v2.0 Transformers.</p>
+            <div class="eyebrow">${currentProps.author} · Portfolio Monograph</div>
+            <div class="title">Deep Learning &amp; <em>Computer Vision</em></div>
+            <p class="subtitle">Five reproducible neural and classical vision pipelines benchmarked on identical held-out splits with live interactive evaluation.</p>
           </div>
         </div>`;
-      initMesh();
       return;
     }
 
-    const { useState, useEffect, useRef } = window.React;
+    const { useEffect } = window.React;
     const h = window.React.createElement;
 
-    function HeroApp({ author, metrics }) {
-      const stageRef = useRef(null);
-      const canvasRef = useRef(null);
-      const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
-
+    function Masthead({ author, metrics }) {
       useEffect(() => {
-        const cleanup = initMesh(canvasRef.current, stageRef.current);
-        sendMsg("streamlit:setFrameHeight", { height: 190 });
-        return cleanup;
+        sendMsg("streamlit:setFrameHeight", { height: 184 });
       }, []);
 
-      const onMove = (e) => {
-        const el = stageRef.current;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        setTilt({
-          rx: (0.5 - py) * 4.5,
-          ry: (px - 0.5) * 4.5,
-          mx: px * 100,
-          my: py * 100,
-          active: true,
-        });
-      };
-
-      const onLeave = () => setTilt({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
-
-      const chips = [
-        { k: "01 Wine ANN", v: metrics.wine || "100.0%" },
-        { k: "03 MNIST CNN", v: metrics.mnist || "99.12%" },
-        { k: "04 Temp RMSE", v: metrics.temp || "2.130 °C" },
-        { k: "05 SQuAD v2", v: metrics.qa || "10 / 10" },
+      const items = [
+        { k: "01 · Wine ANN", v: metrics.wine || "100.00%" },
+        { k: "03 · MNIST CNN", v: metrics.mnist || "99.12%" },
+        { k: "04 · Temp RMSE", v: metrics.temp || "2.130 °C" },
+        { k: "05 · SQuAD v2", v: metrics.qa || "10 / 10" },
       ];
 
-      const StageTag = Motion ? Motion.div : "div";
       const BlockTag = Motion ? Motion.div : "div";
 
       return h(
-        StageTag,
+        BlockTag,
         {
-          ref: stageRef,
-          className: "stage",
-          onMouseMove: onMove,
-          onMouseLeave: onLeave,
-          animate: Motion ? { rotateX: tilt.rx, rotateY: tilt.ry } : undefined,
-          transition: Motion ? { type: "spring", stiffness: 220, damping: 24 } : undefined,
+          className: "masthead",
+          initial: Motion ? { opacity: 0, y: 8 } : undefined,
+          animate: Motion ? { opacity: 1, y: 0 } : undefined,
+          transition: Motion ? { duration: 0.35, ease: [0.22, 1, 0.36, 1] } : undefined,
         },
-        h("div", { className: "top-line" }),
-        h("canvas", { id: "mesh", ref: canvasRef }),
-        h("div", {
-          className: "spotlight",
-          style: {
-            opacity: tilt.active ? 1 : 0.35,
-            background: `radial-gradient(360px circle at ${tilt.mx}% ${tilt.my}%, rgba(220, 38, 38, 0.22), rgba(120, 53, 15, 0.08) 45%, transparent 72%)`,
-          },
-        }),
         h(
-          BlockTag,
-          {
-            className: "content",
-            initial: Motion ? { opacity: 0, y: 14 } : undefined,
-            animate: Motion ? { opacity: 1, y: 0 } : undefined,
-            transition: Motion ? { type: "spring", stiffness: 120, damping: 18 } : undefined,
-          },
-          h(
-            "div",
-            { className: "kicker" },
-            h("span", { className: "pulse" }),
-            `${author} · Neural Architecture Studio`
-          ),
-          h("div", { className: "title" }, "Deep Learning & Computer Vision Studio"),
+          "div",
+          { className: "content" },
+          h("div", { className: "eyebrow" }, `${author} · Portfolio Monograph · Set C`),
+          h("div", { className: "title" }, "Deep Learning & ", h("em", null, "Computer Vision")),
           h(
             "p",
             { className: "subtitle" },
-            "Benchmarked accuracy upgrades across Tabular ANNs, CLAHE & Eye-Gated OpenCV pipelines, Augmented BatchNorm CNNs, Seasonal Conv-GRUs, and Multilingual SQuAD v2.0 Transformers."
+            "Five reproducible machine intelligence modules comparing baseline models against regularized, augmented, and SQuAD v2.0 architectures."
           )
         ),
         h(
-          BlockTag,
-          {
-            className: "badges",
-            initial: Motion ? { opacity: 0, x: 18 } : undefined,
-            animate: Motion ? { opacity: 1, x: 0 } : undefined,
-            transition: Motion ? { type: "spring", stiffness: 110, damping: 18, delay: 0.08 } : undefined,
-          },
-          chips.map((c, idx) =>
+          "div",
+          { className: "ledger" },
+          items.map((it) =>
             h(
               BlockTag,
               {
-                key: c.k,
-                className: "chip",
-                whileHover: Motion ? { scale: 1.04, y: -2 } : undefined,
-                transition: Motion ? { type: "spring", stiffness: 320, damping: 20 } : undefined,
+                key: it.k,
+                className: "ledger-cell",
+                whileHover: Motion ? { y: -2 } : undefined,
+                transition: Motion ? { duration: 0.16 } : undefined,
               },
-              h("div", { className: "chip-k" }, c.k),
-              h("div", { className: "chip-v" }, c.v)
+              h("div", { className: "cell-k" }, it.k),
+              h("div", { className: "cell-v" }, it.v)
             )
           )
         )
@@ -281,104 +185,7 @@
     }
 
     const root = window.ReactDOM.createRoot(rootEl);
-    root.render(h(HeroApp, currentProps));
-  }
-
-  function initMesh(canvasArg, stageArg) {
-    const canvas = canvasArg || document.getElementById("mesh");
-    const stage = stageArg || document.querySelector(".stage");
-    if (!canvas || !stage) return () => {};
-    const ctx = canvas.getContext("2d");
-    let animId = null;
-    const pointer = { x: -999, y: -999 };
-
-    function resize() {
-      canvas.width = stage.clientWidth || 1000;
-      canvas.height = stage.clientHeight || 180;
-    }
-    resize();
-
-    const nodes = Array.from({ length: 34 }, (_, i) => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: 1.4 + (i % 3) * 0.65,
-      hue: i % 4 === 0 ? "#C2886D" : "#EF4444",
-    }));
-
-    const onMove = (e) => {
-      const rect = stage.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-    };
-    const onLeave = () => { pointer.x = -999; pointer.y = -999; };
-
-    stage.addEventListener("mousemove", onMove);
-    stage.addEventListener("mouseleave", onLeave);
-    window.addEventListener("resize", resize);
-
-    function tick() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const n of nodes) {
-        if (pointer.x > 0) {
-          const dx = pointer.x - n.x;
-          const dy = pointer.y - n.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 155 && dist > 6) {
-            n.vx += (dx / dist) * 0.035;
-            n.vy += (dy / dist) * 0.035;
-          }
-        }
-        n.vx *= 0.985;
-        n.vy *= 0.985;
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
-      }
-
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
-          if (d < 115) {
-            ctx.strokeStyle = `rgba(220, 38, 38, ${(1 - d / 115) * 0.28})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.stroke();
-          }
-        }
-        if (pointer.x > 0) {
-          const dp = Math.hypot(nodes[i].x - pointer.x, nodes[i].y - pointer.y);
-          if (dp < 145) {
-            ctx.strokeStyle = `rgba(248, 113, 113, ${(1 - dp / 145) * 0.55})`;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      for (const n of nodes) {
-        ctx.fillStyle = n.hue;
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      animId = requestAnimationFrame(tick);
-    }
-    tick();
-
-    return () => {
-      cancelAnimationFrame(animId);
-      stage.removeEventListener("mousemove", onMove);
-      stage.removeEventListener("mouseleave", onLeave);
-      window.removeEventListener("resize", resize);
-    };
+    root.render(h(Masthead, currentProps));
   }
 
   window.addEventListener("message", (event) => {
@@ -388,13 +195,13 @@
         currentProps.metrics = event.data.args.metrics || {};
       }
       mountApp();
-      sendMsg("streamlit:setFrameHeight", { height: 190 });
+      sendMsg("streamlit:setFrameHeight", { height: 184 });
     }
   });
 
   mountApp();
   sendMsg("streamlit:componentReady", { apiVersion: 1 });
-  sendMsg("streamlit:setFrameHeight", { height: 190 });
+  sendMsg("streamlit:setFrameHeight", { height: 184 });
 </script>
 </body>
 </html>

@@ -1,33 +1,34 @@
 import plotly.graph_objects as go
 
 PALETTE = {
-    "red": "#EF4444",
-    "crimson": "#DC2626",
-    "deep_red": "#991B1B",
-    "ember": "#D97757",
-    "bronze": "#C2886D",
-    "ivory": "#F5EFEA",
-    "taupe": "#A8958D",
-    "espresso": "#1C1311",
-    "grid": "rgba(181, 163, 155, 0.10)",
+    "navy": "#13263E",
+    "royal": "#1E3A5F",
+    "cobalt": "#2B5B9E",
+    "cerulean": "#4A7EC0",
+    "sky": "#89ADD9",
+    "mist": "#D6E3F2",
+    "slate": "#5A718B",
+    "oat": "#DED7C8",
+    "cream": "#FAF7F2",
+    "paper": "#FFFFFF",
+    "grid": "rgba(30, 58, 95, 0.08)",
     "bg": "rgba(0, 0, 0, 0)",
-    "card": "rgba(22, 16, 14, 0.72)",
 }
 
-HEATMAP_CRIMSON = [
-    [0.0, "#0D0909"],
-    [0.35, "#3B1212"],
-    [0.7, "#991B1B"],
-    [1.0, "#EF4444"],
+HEATMAP_CLASSIC = [
+    [0.0, "#F7F9FC"],
+    [0.35, "#D6E3F2"],
+    [0.7, "#3B71B8"],
+    [1.0, "#13263E"],
 ]
 
 
-def apply_atelier_theme(fig: go.Figure, title: str = "", height: int = 370) -> go.Figure:
-    """Apply clean obsidian-black, dark-espresso, and crimson Plotly styling."""
+def apply_atelier_theme(fig: go.Figure, title: str = "", height: int = 380) -> go.Figure:
+    """Apply classic editorial white-cream-and-blue Plotly styling."""
     fig.update_layout(
         title={
             "text": title,
-            "font": {"family": "Space Grotesk, Inter, sans-serif", "size": 15, "color": "#F5EFEA"},
+            "font": {"family": "Libre Baskerville, Georgia, serif", "size": 15, "color": "#13263E"},
             "x": 0.01,
             "xanchor": "left",
         }
@@ -35,14 +36,14 @@ def apply_atelier_theme(fig: go.Figure, title: str = "", height: int = 370) -> g
         else None,
         height=height,
         paper_bgcolor=PALETTE["bg"],
-        plot_bgcolor="rgba(16, 11, 10, 0.65)",
-        font={"family": "Plus Jakarta Sans, Inter, sans-serif", "color": "#D6C8C2", "size": 12},
-        margin=dict(l=48, r=24, t=54 if title else 24, b=44),
+        plot_bgcolor="#FAF9F6",
+        font={"family": "Inter, system-ui, sans-serif", "color": "#1E3A5F", "size": 12},
+        margin=dict(l=52, r=28, t=58 if title else 28, b=48),
         legend=dict(
-            bgcolor="rgba(22, 16, 14, 0.85)",
-            bordercolor="rgba(220, 38, 38, 0.22)",
+            bgcolor="rgba(255, 255, 255, 0.94)",
+            bordercolor="rgba(30, 58, 95, 0.14)",
             borderwidth=1,
-            font={"size": 11.5, "color": "#F5EFEA"},
+            font={"size": 11.5, "color": "#13263E"},
             orientation="h",
             yanchor="bottom",
             y=1.02,
@@ -50,27 +51,27 @@ def apply_atelier_theme(fig: go.Figure, title: str = "", height: int = 370) -> g
             x=1.0,
         ),
         hoverlabel=dict(
-            bgcolor="#16100E",
-            bordercolor="#DC2626",
+            bgcolor="#13263E",
+            bordercolor="#2B5B9E",
             font_size=12,
             font_family="JetBrains Mono, monospace",
-            font_color="#F5EFEA",
+            font_color="#FFFFFF",
         ),
     )
     fig.update_xaxes(
         gridcolor=PALETTE["grid"],
-        zerolinecolor="rgba(181, 163, 155, 0.20)",
-        tickfont={"color": "#A8958D", "size": 11},
-        title_font={"color": "#D6C8C2", "size": 12},
+        zerolinecolor="rgba(30, 58, 95, 0.16)",
+        tickfont={"color": "#5A718B", "size": 11},
+        title_font={"color": "#1E3A5F", "size": 12},
         showline=True,
-        linecolor="rgba(181, 163, 155, 0.14)",
+        linecolor="rgba(30, 58, 95, 0.18)",
     )
     fig.update_yaxes(
         gridcolor=PALETTE["grid"],
-        zerolinecolor="rgba(181, 163, 155, 0.20)",
-        tickfont={"color": "#A8958D", "size": 11},
-        title_font={"color": "#D6C8C2", "size": 12},
+        zerolinecolor="rgba(30, 58, 95, 0.16)",
+        tickfont={"color": "#5A718B", "size": 11},
+        title_font={"color": "#1E3A5F", "size": 12},
         showline=True,
-        linecolor="rgba(181, 163, 155, 0.14)",
+        linecolor="rgba(30, 58, 95, 0.18)",
     )
     return fig

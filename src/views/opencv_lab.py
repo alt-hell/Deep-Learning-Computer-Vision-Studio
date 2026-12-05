@@ -11,22 +11,21 @@ from src.plotly_theme import apply_atelier_theme, PALETTE
 
 def render_opencv_lab():
     render_section_header(
-        "MODULE 02 · CLASSICAL COMPUTER VISION",
+        "SECTION 02 · CLASSICAL COMPUTER VISION",
         "OpenCV Multi-Stage Vision & Cascade Verification Studio",
         "Tune HSV colour isolation, morphological opening, Sobel/Canny edges, CLAHE contrast enhancement, and Haar + Eye-Cascade false-positive suppression in real time.",
     )
 
     render_architecture_ribbon([
-        ("Resize 256x256", "BGR Tensor Normalization", PALETTE["bronze"]),
-        ("CLAHE (Optional)", "LAB Luminance Equalization", PALETTE["ember"]),
-        ("HSV + Morphology", "inRange Mask + Erode/Dilate", PALETTE["crimson"]),
-        ("Sobel / Canny", "Gradient Edge Extraction", PALETTE["ivory"]),
-        ("Haar + Eye Gate", "ROI Verification Filter", PALETTE["red"]),
+        ("Resize 256x256", "BGR Tensor Normalization", PALETTE["sky"]),
+        ("CLAHE (Optional)", "LAB Luminance Equalization", PALETTE["cerulean"]),
+        ("HSV + Morphology", "inRange Mask + Erode/Dilate", PALETTE["cobalt"]),
+        ("Sobel / Canny", "Gradient Edge Extraction", PALETTE["royal"]),
+        ("Haar + Eye Gate", "ROI Verification Filter", PALETTE["navy"]),
     ])
 
+    ctrl_col, vis_col = st.columns([0.92, 1.48], gap="large")
     builtin = get_builtin_images()
-
-    ctrl_col, vis_col = st.columns([0.92, 1.45], gap="large")
 
     with ctrl_col:
         st.markdown("#### Pipeline Parameters")
@@ -92,28 +91,32 @@ def render_opencv_lab():
     )
 
     with vis_col:
-        k1, k2, k3, k4 = st.columns(4)
+        k1, k2, k3, k4 = st.columns(4, gap="medium")
         with k1:
-            render_kpi_card("Verified Faces", str(res["verified_faces"]), f"Raw Haar: {res['raw_faces']}", PALETTE["red"])
+            render_kpi_card("Verified Faces", str(res["verified_faces"]), f"Raw Haar: {res['raw_faces']}", PALETTE["cobalt"])
         with k2:
             rejected = max(0, res["raw_faces"] - res["verified_faces"])
-            render_kpi_card("Rejected Spurious", str(rejected), "Filtered via Eye ROI" if verify_eyes else "Eye gate off", PALETTE["bronze"], "rgba(194,136,109,0.16)", "#E6C3B3")
+            render_kpi_card("Rejected Spurious", str(rejected), "Filtered via Eye ROI" if verify_eyes else "Eye gate off", PALETTE["navy"])
         with k3:
-            render_kpi_card("HSV Mask Area", f"{res['mask_coverage_pct']:.1f}%", f"{morph_k}x{morph_k} opening", PALETTE["ember"], "rgba(217,119,87,0.16)", "#F3B39B")
+            render_kpi_card("HSV Mask Area", f"{res['mask_coverage_pct']:.1f}%", f"{morph_k}x{morph_k} opening", PALETTE["cerulean"])
         with k4:
-            render_kpi_card("Edge Density", f"{res['edge_density_pct']:.1f}%", f"{edge_mode} operator", PALETTE["ivory"], "rgba(245,239,234,0.12)", "#F5EFEA")
+            render_kpi_card("Edge Density", f"{res['edge_density_pct']:.1f}%", f"{edge_mode} operator", PALETTE["sky"])
 
-        st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
+        st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
-        r1 = st.columns(3)
+        r1 = st.columns(3, gap="medium")
         r1[0].image(res["original_rgb"], caption="1 · Input (256x256)" + (" + CLAHE" if use_clahe else ""), width="stretch")
         r1[1].image(res["hsv_rgb"], caption="2 · HSV Colour Space", width="stretch")
         r1[2].image(res["masked_rgb"], caption="3 · HSV Colour Isolation", width="stretch")
 
-        r2 = st.columns(3)
+        st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+        r2 = st.columns(3, gap="medium")
         r2[0].image(res["morphology_gray"], caption=f"4 · Morphology ({morph_k}x{morph_k})", width="stretch")
         r2[1].image(res["edges_gray"], caption=f"5 · {edge_mode} Edge Map", width="stretch")
         r2[2].image(res["faces_rgb"], caption=f"6 · Haar Detection ({res['verified_faces']} verified)", width="stretch")
+
+        st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
 
         gray_sweep = cv2.cvtColor(cv2.resize(bgr_img, (256, 256)), cv2.COLOR_BGR2GRAY)
         face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
@@ -128,12 +131,12 @@ def render_opencv_lab():
                 x=mn_vals,
                 y=det_counts,
                 mode="lines+markers",
-                line=dict(color=PALETTE["red"], width=2.5),
-                marker=dict(size=8, color=PALETTE["bronze"]),
+                line=dict(color=PALETTE["cobalt"], width=2.5),
+                marker=dict(size=8, color=PALETTE["navy"]),
                 name="Raw Haar Detections",
             )
         )
-        fig_sweep.add_vline(x=min_neighbors, line_dash="dash", line_color=PALETTE["ember"], annotation_text=f"Active={min_neighbors}")
+        fig_sweep.add_vline(x=min_neighbors, line_dash="dash", line_color=PALETTE["cerulean"], annotation_text=f"Active={min_neighbors}")
         fig_sweep.update_layout(xaxis_title="minNeighbors Consensus Threshold", yaxis_title="Candidate Boxes")
-        apply_atelier_theme(fig_sweep, "Haar Cascade Sensitivity Sweep (False Positives vs Consensus)", height=250)
+        apply_atelier_theme(fig_sweep, "Haar Cascade Sensitivity Sweep (False Positives vs Consensus)", height=265)
         st.plotly_chart(fig_sweep, width="stretch")

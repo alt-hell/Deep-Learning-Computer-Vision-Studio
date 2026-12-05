@@ -7,7 +7,7 @@
   body {
     background: transparent;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: #F5EFEA;
+    color: #13263E;
     overflow: hidden;
   }
   .wrap {
@@ -19,19 +19,19 @@
   }
   .canvas-frame {
     position: relative;
-    width: 240px;
-    height: 240px;
-    border-radius: 16px;
+    width: 244px;
+    height: 244px;
+    border-radius: 8px;
     padding: 2px;
-    background: linear-gradient(135deg, rgba(220,38,38,0.75), rgba(194,136,109,0.55));
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(220, 38, 38, 0.14);
+    background: #1E3A5F;
+    box-shadow: 0 6px 16px rgba(19, 38, 62, 0.10);
   }
   canvas {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 14px;
-    background: #090707;
+    border-radius: 6px;
+    background: #FDFBF7;
     cursor: crosshair;
     touch-action: none;
   }
@@ -39,44 +39,45 @@
     pointer-events: none;
     position: absolute;
     inset: 2px;
-    border-radius: 14px;
+    border-radius: 6px;
     background-image:
-      linear-gradient(rgba(181, 163, 155, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(181, 163, 155, 0.06) 1px, transparent 1px);
+      linear-gradient(rgba(30, 58, 95, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 58, 95, 0.06) 1px, transparent 1px);
     background-size: 24px 24px;
   }
   .controls {
     display: flex;
     gap: 8px;
-    width: 240px;
+    width: 244px;
   }
   button {
     flex: 1;
     padding: 8px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(181, 163, 155, 0.22);
-    background: #16100E;
-    color: #F5EFEA;
+    border-radius: 6px;
+    border: 1px solid rgba(30, 58, 95, 0.24);
+    background: #FFFFFF;
+    color: #13263E;
     font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.18s ease;
-    letter-spacing: 0.02em;
+    transition: all 0.16s ease;
   }
   button:hover {
-    border-color: rgba(239, 68, 68, 0.75);
-    color: #F87171;
-    box-shadow: 0 0 14px rgba(220, 38, 38, 0.22);
+    border-color: #2B5B9E;
+    background: #E8EFF7;
   }
   button.primary {
-    background: linear-gradient(135deg, rgba(185,28,28,0.45), rgba(127,29,29,0.55));
-    border-color: rgba(239, 68, 68, 0.65);
-    color: #F5EFEA;
+    background: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #FAF7F2;
+  }
+  button.primary:hover {
+    background: #2B5B9E;
+    border-color: #2B5B9E;
   }
   .hint {
     font-size: 11px;
-    color: #A8958D;
-    letter-spacing: 0.02em;
+    color: #5A718B;
   }
 </style>
 </head>
@@ -90,7 +91,7 @@
       <button id="clearBtn" type="button">Clear</button>
       <button id="predictBtn" class="primary" type="button">Classify Digit</button>
     </div>
-    <div class="hint">Draw digit 0–9 inside the frame</div>
+    <div class="hint">Draw digit 0–9 with navy ink</div>
   </div>
 
 <script>
@@ -105,7 +106,7 @@
   }
 
   function resetCanvas() {
-    ctx.fillStyle = "#000000";
+    ctx.fillStyle = "#FDFBF7";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     hasDrawn = false;
   }
@@ -137,9 +138,7 @@
     ctx.lineWidth = strokeWidth;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = "#FFFFFF";
-    ctx.shadowColor = "rgba(255,255,255,0.28)";
-    ctx.shadowBlur = 2;
+    ctx.strokeStyle = "#13263E";
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
   }
@@ -176,12 +175,12 @@
       if (event.data.args && event.data.args.stroke_width) {
         strokeWidth = event.data.args.stroke_width;
       }
-      sendMsg("streamlit:setFrameHeight", { height: 315 });
+      sendMsg("streamlit:setFrameHeight", { height: 320 });
     }
   });
 
   sendMsg("streamlit:componentReady", { apiVersion: 1 });
-  sendMsg("streamlit:setFrameHeight", { height: 315 });
+  sendMsg("streamlit:setFrameHeight", { height: 320 });
 </script>
 </body>
 </html>

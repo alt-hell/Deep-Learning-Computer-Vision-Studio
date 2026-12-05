@@ -15,7 +15,7 @@ from tensorflow import keras
 from transformers import pipeline
 
 from components.motion_hero import render_motion_hero
-from src.ui_styles import inject_atelier_css, inject_mouse_motion_fx
+from src.ui_styles import inject_atelier_css
 from src.data_utils import load_wine_bundle, load_melbourne_bundle
 from src.views.overview import render_overview
 from src.views.wine_lab import render_wine_lab
@@ -25,14 +25,13 @@ from src.views.melbourne_lab import render_melbourne_lab
 from src.views.nlp_lab import render_nlp_lab
 
 st.set_page_config(
-    page_title="Sohail Ansari · Deep Learning Studio",
+    page_title="Sohail Ansari · Deep Learning & Computer Vision",
     page_icon="S",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 inject_atelier_css()
-inject_mouse_motion_fx()
 
 
 @st.cache_data(show_spinner=False)
@@ -91,15 +90,15 @@ s5 = metrics["step5_qa"]
 with st.sidebar:
     st.markdown(
         """
-        <div style="padding:8px 4px 12px 4px;">
-          <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; letter-spacing:0.14em; color:#EF4444; text-transform:uppercase;">
-            AUTHORED BY
+        <div style="padding:10px 4px 14px 4px; border-bottom: 1px solid rgba(30,58,95,0.14); margin-bottom:16px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.15em; color:#2B5B9E; text-transform:uppercase; font-weight:600;">
+            MONOGRAPH · SET C
           </div>
-          <div style="font-family:'Space Grotesk',sans-serif; font-size:1.30rem; font-weight:700; color:#F5EFEA; margin-top:2px;">
+          <div style="font-family:'Libre Baskerville',Georgia,serif; font-size:1.38rem; font-weight:700; color:#13263E; margin-top:4px;">
             Sohail Ansari
           </div>
-          <div style="font-size:0.78rem; color:#A8958D; margin-top:2px;">
-            Deep Learning &amp; Vision Studio · Set C
+          <div style="font-size:0.80rem; color:#5A718B; margin-top:3px;">
+            Deep Learning &amp; Vision Portfolio
           </div>
         </div>
         """,
@@ -108,30 +107,30 @@ with st.sidebar:
 
     st.markdown(
         f"""
-        <div class="glass-panel" style="padding:12px 14px; font-size:0.81rem;">
-          <div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:#A8958D; letter-spacing:0.1em; margin-bottom:8px;">MODEL BENCHMARKS</div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:7px;">
-            <span style="color:#C8B9B2;">01 Wine ANN</span>
-            <span style="font-family:'JetBrains Mono',monospace; color:#EF4444; font-weight:700;">{s1['baseline_acc']*100:.1f}% -> {s1['enhanced_acc']*100:.1f}%</span>
+        <div class="classic-card" style="padding:14px 16px; font-size:0.82rem; margin-bottom:14px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:#5A718B; letter-spacing:0.1em; margin-bottom:10px; font-weight:600;">BENCHMARK INDEX</div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span style="color:#1E3A5F; font-weight:500;">01 Wine ANN</span>
+            <span style="font-family:'JetBrains Mono',monospace; color:#2B5B9E; font-weight:700;">{s1['baseline_acc']*100:.1f}% -> {s1['enhanced_acc']*100:.1f}%</span>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:7px;">
-            <span style="color:#C8B9B2;">03 MNIST CNN</span>
-            <span style="font-family:'JetBrains Mono',monospace; color:#F87171; font-weight:700;">{s3['cnn_base_acc']*100:.2f}% -> {s3['cnn_enh_acc']*100:.2f}%</span>
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span style="color:#1E3A5F; font-weight:500;">03 MNIST CNN</span>
+            <span style="font-family:'JetBrains Mono',monospace; color:#2B5B9E; font-weight:700;">{s3['cnn_base_acc']*100:.2f}% -> {s3['cnn_enh_acc']*100:.2f}%</span>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:7px;">
-            <span style="color:#C8B9B2;">04 Melbourne</span>
-            <span style="font-family:'JetBrains Mono',monospace; color:#C2886D; font-weight:700;">{s4['baseline_rmse']:.2f}° -> {s4['enhanced_rmse']:.2f}°C</span>
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span style="color:#1E3A5F; font-weight:500;">04 Melbourne</span>
+            <span style="font-family:'JetBrains Mono',monospace; color:#13263E; font-weight:700;">{s4['baseline_rmse']:.2f}° -> {s4['enhanced_rmse']:.2f}°C</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
-            <span style="color:#C8B9B2;">05 SQuAD QA</span>
-            <span style="font-family:'JetBrains Mono',monospace; color:#F5EFEA; font-weight:700;">{s5['v1_correct']}/10 -> {s5['v2_correct']}/10</span>
+            <span style="color:#1E3A5F; font-weight:500;">05 SQuAD QA</span>
+            <span style="font-family:'JetBrains Mono',monospace; color:#2B5B9E; font-weight:700;">{s5['v1_correct']}/10 -> {s5['v2_correct']}/10</span>
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    with st.expander("Engineering Notes", expanded=False):
+    with st.expander("Methodology Notes", expanded=False):
         st.markdown(
             """
             - **Inductive Bias:** Weight sharing lets CNNs beat flat ANNs cleanly while augmentation + BatchNorm cut MNIST errors by 67.9%.
@@ -143,16 +142,15 @@ with st.sidebar:
 
     st.markdown(
         """
-        <div style="margin-top:12px; padding:11px 13px; border-radius:12px; background:rgba(22,16,14,0.75); border:1px solid rgba(220,38,38,0.22); font-size:0.76rem; color:#A8958D;">
-          <b style="color:#F5EFEA;">Developer:</b> Sohail Ansari<br/>
-          <b style="color:#F5EFEA;">Engine:</b> TensorFlow {tfv} · Streamlit<br/>
-          <b style="color:#F5EFEA;">Models:</b> <code>ann_wine_model.h5</code>, <code>cnn_mnist_model.h5</code>, <code>rnn_temperature_model.h5</code>
+        <div style="margin-top:14px; padding:12px 14px; border-radius:8px; background:#FFFFFF; border:1px solid rgba(30,58,95,0.14); font-size:0.77rem; color:#5A718B; line-height:1.6;">
+          <b style="color:#13263E;">Author:</b> Sohail Ansari<br/>
+          <b style="color:#13263E;">Runtime:</b> TensorFlow {tfv} · Streamlit<br/>
+          <b style="color:#13263E;">Artifacts:</b> <code>ann_wine_model.h5</code>, <code>cnn_mnist_model.h5</code>, <code>rnn_temperature_model.h5</code>
         </div>
         """.format(tfv=tf.__version__),
         unsafe_allow_html=True,
     )
 
-# Interactive React + Framer Motion Hero Stage
 render_motion_hero(
     author="Sohail Ansari",
     metrics_summary={
@@ -173,7 +171,7 @@ NAV_OPTIONS = [
 ]
 
 active_page = st.radio(
-    "Studio Module",
+    "Section Navigation",
     NAV_OPTIONS,
     horizontal=True,
     label_visibility="collapsed",

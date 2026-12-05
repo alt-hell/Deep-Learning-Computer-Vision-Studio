@@ -86,33 +86,33 @@ def run_opencv_pipeline(
         roi_gray = gray[y : y + h, x : x + w]
         eyes = eye_cascade.detectMultiScale(roi_gray, scaleFactor=1.1, minNeighbors=3)
         if verify_eyes and len(eyes) == 0:
-            cv2.rectangle(face_draw, (x, y), (x + w, y + h), (85, 95, 130), 1)
+            cv2.rectangle(face_draw, (x, y), (x + w, y + h), (160, 145, 130), 1)
             cv2.putText(
                 face_draw,
                 "Rejected (0 eyes)",
                 (x, max(y - 6, 12)),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.42,
-                (140, 150, 180),
+                (160, 145, 130),
                 1,
             )
             continue
 
         verified_count += 1
-        cv2.rectangle(face_draw, (x, y), (x + w, y + h), (68, 68, 239), 2)
+        cv2.rectangle(face_draw, (x, y), (x + w, y + h), (158, 91, 43), 2)
         cv2.putText(
             face_draw,
             f"Face ({len(eyes)} eyes)" if verify_eyes else "Face",
             (x, max(y - 8, 12)),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.50,
-            (68, 68, 239),
+            (158, 91, 43),
             2,
         )
         if verify_eyes:
             for (ex, ey, ew, eh) in eyes[:2]:
                 cv2.rectangle(
-                    face_draw, (x + ex, y + ey), (x + ex + ew, y + ey + eh), (109, 136, 194), 1
+                    face_draw, (x + ex, y + ey), (x + ex + ew, y + ey + eh), (217, 173, 137), 1
                 )
 
     mask_coverage = float(np.mean(cleaned_mask > 0) * 100.0)
