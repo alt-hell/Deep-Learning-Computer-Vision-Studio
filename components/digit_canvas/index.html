@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: transparent;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #F5EFEA;
+    overflow: hidden;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 4px;
+  }
+  .canvas-frame {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    border-radius: 16px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(220,38,38,0.75), rgba(194,136,109,0.55));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(220, 38, 38, 0.14);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    background: #090707;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .grid-overlay {
+    pointer-events: none;
+    position: absolute;
+    inset: 2px;
+    border-radius: 14px;
+    background-image:
+      linear-gradient(rgba(181, 163, 155, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(181, 163, 155, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    width: 240px;
+  }
+  button {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(181, 163, 155, 0.22);
+    background: #16100E;
+    color: #F5EFEA;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    letter-spacing: 0.02em;
+  }
+  button:hover {
+    border-color: rgba(239, 68, 68, 0.75);
+    color: #F87171;
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.22);
+  }
+  button.primary {
+    background: linear-gradient(135deg, rgba(185,28,28,0.45), rgba(127,29,29,0.55));
+    border-color: rgba(239, 68, 68, 0.65);
+    color: #F5EFEA;
+  }
+  .hint {
+    font-size: 11px;
+    color: #A8958D;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="canvas-frame">
+      <canvas id="pad" width="280" height="280"></canvas>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="controls">
+      <button id="clearBtn" type="button">Clear</button>
+      <button id="predictBtn" class="primary" type="button">Classify Digit</button>
+    </div>
+    <div class="hint">Draw digit 0–9 inside the frame</div>
+  </div>
+
+<script>
+  const canvas = document.getElementById("pad");
+  const ctx = canvas.getContext("2d");
+  let drawing = false;
+  let strokeWidth = 20;
+  let hasDrawn = false;
+
+  function sendMsg(type, payload) {
+    window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, payload), "*");
+  }
+
+  function resetCanvas() {
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    hasDrawn = false;
+  }
+  resetCanvas();
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  function startDraw(e) {
+    e.preventDefault();
+    drawing = true;
+    hasDrawn = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  }
+
+  function moveDraw(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.lineWidth = strokeWidth;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.shadowColor = "rgba(255,255,255,0.28)";
+    ctx.shadowBlur = 2;
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  }
+
+  function endDraw() {
+    if (!drawing) return;
+    drawing = false;
+    ctx.closePath();
+    if (hasDrawn) {
+      sendMsg("streamlit:setComponentValue", { value: canvas.toDataURL("image/png") });
+    }
+  }
+
+  canvas.addEventListener("mousedown", startDraw);
+  canvas.addEventListener("mousemove", moveDraw);
+  window.addEventListener("mouseup", endDraw);
+  canvas.addEventListener("touchstart", startDraw, { passive: false });
+  canvas.addEventListener("touchmove", moveDraw, { passive: false });
+  window.addEventListener("touchend", endDraw);
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    resetCanvas();
+    sendMsg("streamlit:setComponentValue", { value: null });
+  });
+
+  document.getElementById("predictBtn").addEventListener("click", () => {
+    if (hasDrawn) {
+      sendMsg("streamlit:setComponentValue", { value: canvas.toDataURL("image/png") });
+    }
+  });
+
+  window.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "streamlit:render") {
+      if (event.data.args && event.data.args.stroke_width) {
+        strokeWidth = event.data.args.stroke_width;
+      }
+      sendMsg("streamlit:setFrameHeight", { height: 315 });
+    }
+  });
+
+  sendMsg("streamlit:componentReady", { apiVersion: 1 });
+  sendMsg("streamlit:setFrameHeight", { height: 315 });
+</script>
+</body>
+</html>
