@@ -1,7 +1,7 @@
 # Deep Learning & Computer Vision Studio · Sohail Ansari
 
-**Live Application:** [Open Interactive Studio](https://alt-hell-deep-learning-computer-vision-studio-app-gtmae5.streamlit.app/)  
-Direct URL: https://alt-hell-deep-learning-computer-vision-studio-app-gtmae5.streamlit.app/
+**Live Application:** [Open Interactive Studio](https://deep-learning-computer-vision-studio-lhiappxezxvpwswappww6cgg.streamlit.app/)  
+Direct URL: https://deep-learning-computer-vision-studio-lhiappxezxvpwswappww6cgg.streamlit.app/
 
 **Author:** Sohail Ansari
 
